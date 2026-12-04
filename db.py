@@ -56,22 +56,22 @@ def seed_default_users():
     c.execute("SELECT COUNT(*) FROM users")
     if c.fetchone()[0] == 0:
         sample_users = [
-            ("friend_1", "Friend 1 (Home A)", 12.0022, 8.5920, 1200.0, 2.4, 0.78),
-            ("friend_2", "Friend 2 (Home B)", 12.0022, 8.5920, 2000.0, 4.8, 0.80),
-            ("friend_3", "Friend 3 (Home C)", 12.0022, 8.5920, 800.0,  1.2, 0.75),
+            ("chiamaka", "CHIAMAKA", 12.0022, 8.5920, 1200.0, 2.4, 0.78),
+            ("ufot",     "UFOT",     12.0022, 8.5920, 2000.0, 4.8, 0.80),
+            ("madicks",  "MADICKS",  12.0022, 8.5920, 800.0,  1.2, 0.75),
         ]
         c.executemany("INSERT INTO users VALUES (?, ?, ?, ?, ?, ?, ?)", sample_users)
         
         sample_appliances = [
-            ("friend_1", "Standing Fan (x2)", 110, 6.0),
-            ("friend_1", "Chest Freezer", 180, 4.0),
-            ("friend_1", "Water Pump (0.5HP)", 370, 0.5),
-            ("friend_1", "Pressing Iron", 1000, 0.5),
-            ("friend_2", "Fridge / Freezer", 200, 6.0),
-            ("friend_2", "TV & Decoder", 120, 4.0),
-            ("friend_2", "Water Pump (1HP)", 750, 0.5),
-            ("friend_3", "Ceiling Fan + Lights", 90, 8.0),
-            ("friend_3", "Laptop & Router", 65, 5.0),
+            ("chiamaka", "Standing Fan (x2)", 110, 6.0),
+            ("chiamaka", "Chest Freezer", 180, 4.0),
+            ("chiamaka", "Water Pump (0.5HP)", 370, 0.5),
+            ("chiamaka", "Pressing Iron", 1000, 0.5),
+            ("ufot",     "Fridge / Freezer", 200, 6.0),
+            ("ufot",     "TV & Decoder", 120, 4.0),
+            ("ufot",     "Water Pump (1HP)", 750, 0.5),
+            ("madicks",  "Ceiling Fan + Lights", 90, 8.0),
+            ("madicks",  "Laptop & Router", 65, 5.0),
         ]
         c.executemany("INSERT INTO appliances (user_id, name, watts, default_hours) VALUES (?, ?, ?, ?)", sample_appliances)
         conn.commit()
